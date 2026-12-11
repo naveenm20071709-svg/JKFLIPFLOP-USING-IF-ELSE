@@ -34,15 +34,65 @@ The maximum possible groupings of adjacent ones are already shown in the figure.
 
 **Procedure**
 
-/* write all the steps invloved */
 
 **PROGRAM**
+```
+module JK(q, qb,j,k,clock,reset);
+    input j,k,clock,reset;
+    output reg q, qb;
+	 
+always @ (posedge (clock))
 
-/* Program for flipflops and verify its truth table in quartus using Verilog programming. Developed by: RegisterNumber:
+    begin 
+        if (!reset)
+            begin
+               q <= q;
+               qb <=qb;
+            end   
+        
+else
+	begin
+		if(j==0&&k==0)
+			begin
+			q<=q;
+			qb<=qb;
+			end
+		else if(j!=k)
+			begin
+			q<=j;
+			qb<=k;
+			end
+		else if(j==1&&k==1)
+			begin
+			q<=~q;
+			qb<=~qb;
+			end
+	end
+end      
+endmodule
+
+```
+/* Program for flipflops and verify its truth table in quartus using Verilog programming.
+
+Developed by:Naveen M
+
+RegisterNumber:212225230198
 */
 
 **RTL LOGIC FOR FLIPFLOPS**
 
+
+<img width="1760" height="981" alt="441323201-9f1106e9-92b8-480e-8701-5311c1072cf6" src="https://github.com/user-attachments/assets/a9034b92-7f7a-4f33-8ce8-2dc0d1017129" />
+
+
 **TIMING DIGRAMS FOR FLIP FLOPS**
 
+<img width="1918" height="800" alt="441334315-9595215e-a8c3-4067-a62c-1a702c6ff461" src="https://github.com/user-attachments/assets/fabfac77-f012-4513-a5b6-50a169593f55" />
+
+
 **RESULTS**
+
+Implementation of JK flipflop using verilog and validating their functionality using their functional tables is executed and the output is verified successfully.
+
+
+
